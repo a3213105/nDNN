@@ -1,0 +1,56 @@
+# Build directories
+build/
+build-native/
+cmake-build-*/
+
+# Compiled Object files
+*.o
+*.obj
+*.so
+*.a
+*.dylib
+*.lib
+*.dll
+
+# Executables
+*.exe
+*.out
+*.app
+bench_amx_bf16
+isa_probe
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.cmake
+!CMakeLists.txt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Dependencies
+deps/
+third_party/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

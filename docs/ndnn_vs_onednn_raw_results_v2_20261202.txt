@@ -1,0 +1,112 @@
+===== a32_bf16_amx =====
+
+=== nDNN vs oneDNN | t=32 min-iter=20 | OMP_NUM_THREADS=32 DNNL_MAX_CPU_ISA= ===
+  [B] M=   1 N= 4096 K= 4096  AUTO->AVX512   ndnn    73.712us    455.2GF | onednn  1942.954us     17.3GF | od/nd x26.359 | med 74.21/1961.35 us
+  [B] M=   2 N= 4096 K= 4096  AUTO->AVX512   ndnn   102.664us    653.7GF | onednn  1959.528us     34.2GF | od/nd x19.087 | med 98.93/1960.52 us
+  [B] M=   8 N= 4096 K= 4096  AUTO->AMX(stub!runsAVX) ndnn   270.253us    993.3GF | onednn  1985.518us    135.2GF | od/nd x7.347 | med 248.44/1986.29 us
+  [B] M=  16 N= 4096 K= 4096  AUTO->AMX(stub!runsAVX) ndnn   516.372us   1039.7GF | onednn  2048.235us    262.1GF | od/nd x3.967 | med 476.55/2049.14 us
+  [B] M=  32 N= 4096 K= 4096  AUTO->AMX(stub!runsAVX) ndnn  1019.743us   1053.0GF | onednn  2643.507us    406.2GF | od/nd x2.592 | med 917.78/2643.48 us
+  [B] M=  64 N= 4096 K= 4096  AUTO->AMX(stub!runsAVX) ndnn  1948.879us   1101.9GF | onednn  3699.666us    580.5GF | od/nd x1.898 | med 1807.90/3700.56 us
+  [B] M= 128 N= 4096 K= 4096  AUTO->AMX(stub!runsAVX) ndnn  3828.600us   1121.8GF | onednn  6584.255us    652.3GF | od/nd x1.720 | med 3597.83/6540.48 us
+  [B] M= 256 N= 4096 K= 4096  AUTO->AMX(stub!runsAVX) ndnn  7442.881us   1154.1GF | onednn 13950.455us    615.7GF | od/nd x1.874 | med 7216.38/13945.00 us
+  [B] M=   1 N= 8192 K= 8192  AUTO->AVX512   ndnn   263.979us    508.4GF | onednn  4259.515us     31.5GF | od/nd x16.136 | med 246.33/4255.58 us
+  [B] M=   8 N= 8192 K= 8192  AUTO->AMX(stub!runsAVX) ndnn  1035.381us   1037.1GF | onednn  4326.615us    248.2GF | od/nd x4.179 | med 958.12/4322.18 us
+  [B] M=  16 N= 8192 K= 8192  AUTO->AMX(stub!runsAVX) ndnn  2000.661us   1073.4GF | onednn  4614.686us    465.4GF | od/nd x2.307 | med 1876.89/4617.55 us
+  [B] M=  32 N= 8192 K= 8192  AUTO->AMX(stub!runsAVX) ndnn  3782.392us   1135.5GF | onednn  6143.912us    699.1GF | od/nd x1.624 | med 3620.43/6147.62 us
+  [B] M=  64 N= 8192 K= 8192  AUTO->AMX(stub!runsAVX) ndnn  7385.464us   1163.1GF | onednn 10053.771us    854.4GF | od/nd x1.361 | med 7109.76/10000.50 us
+  [B] M= 128 N= 8192 K= 8192  AUTO->AMX(stub!runsAVX) ndnn 13844.050us   1241.0GF | onednn 16399.325us   1047.6GF | od/nd x1.185 | med 13848.65/16473.55 us
+  [B] M= 256 N= 8192 K= 8192  AUTO->AMX(stub!runsAVX) ndnn 26488.350us   1297.2GF | onednn 33502.925us   1025.6GF | od/nd x1.265 | med 26459.80/33483.85 us
+===== a32_bf16_avx =====
+[oneDNN] max_isa_req=0xe7 effective=0xe7 amx=off bf16_512=on
+
+=== nDNN vs oneDNN | t=32 min-iter=20 | OMP_NUM_THREADS=32 DNNL_MAX_CPU_ISA=0xe7 ===
+  [B] M=   1 N= 4096 K= 4096  AUTO->AVX512   ndnn    74.844us    448.3GF | onednn  1172.991us     28.6GF | od/nd x15.672 | med 73.89/1181.34 us
+  [B] M=   2 N= 4096 K= 4096  AUTO->AVX512   ndnn    98.895us    678.6GF | onednn  1272.390us     52.7GF | od/nd x12.866 | med 94.84/1272.70 us
+  [B] M=   8 N= 4096 K= 4096  AUTO->AMX(stub!runsAVX) ndnn   268.452us    999.9GF | onednn  2611.576us    102.8GF | od/nd x9.728 | med 244.41/2612.25 us
+  [B] M=  16 N= 4096 K= 4096  AUTO->AMX(stub!runsAVX) ndnn   516.320us   1039.8GF | onednn  4823.746us    111.3GF | od/nd x9.343 | med 467.81/4825.21 us
+  [B] M=  32 N= 4096 K= 4096  AUTO->AMX(stub!runsAVX) ndnn   971.274us   1105.5GF | onednn  9441.930us    113.7GF | od/nd x9.721 | med 907.04/9443.47 us
+  [B] M=  64 N= 4096 K= 4096  AUTO->AMX(stub!runsAVX) ndnn  1927.162us   1114.3GF | onednn 18600.925us    115.5GF | od/nd x9.652 | med 1791.25/18608.70 us
+  [B] M= 128 N= 4096 K= 4096  AUTO->AMX(stub!runsAVX) ndnn  3828.764us   1121.8GF | onednn 36951.925us    116.2GF | od/nd x9.651 | med 3569.37/36955.25 us
+  [B] M= 256 N= 4096 K= 4096  AUTO->AMX(stub!runsAVX) ndnn  7364.386us   1166.4GF | onednn 73892.175us    116.2GF | od/nd x10.034 | med 7132.45/73904.90 us
+  [B] M=   1 N= 8192 K= 8192  AUTO->AVX512   ndnn   256.497us    523.3GF | onednn  4666.345us     28.8GF | od/nd x18.193 | med 237.37/4655.31 us
+  [B] M=   8 N= 8192 K= 8192  AUTO->AMX(stub!runsAVX) ndnn  1058.773us   1014.1GF | onednn 10542.773us    101.8GF | od/nd x9.958 | med 984.03/10546.09 us
+  [B] M=  16 N= 8192 K= 8192  AUTO->AMX(stub!runsAVX) ndnn  1973.129us   1088.4GF | onednn 19181.775us    112.0GF | od/nd x9.722 | med 1874.01/19174.90 us
+  [B] M=  32 N= 8192 K= 8192  AUTO->AMX(stub!runsAVX) ndnn  3848.583us   1116.0GF | onednn 37513.312us    114.5GF | od/nd x9.747 | med 3625.58/37483.25 us
+  [B] M=  64 N= 8192 K= 8192  AUTO->AMX(stub!runsAVX) ndnn  7164.902us   1198.9GF | onednn 75126.738us    114.3GF | od/nd x10.485 | med 7089.65/75064.35 us
+  [B] M= 128 N= 8192 K= 8192  AUTO->AMX(stub!runsAVX) ndnn 13723.663us   1251.8GF | onednn 149962.325us    114.6GF | od/nd x10.927 | med 13536.90/150167.50 us
+  [B] M= 256 N= 8192 K= 8192  AUTO->AMX(stub!runsAVX) ndnn 27218.662us   1262.4GF | onednn 298897.950us    115.0GF | od/nd x10.981 | med 27136.65/299291.15 us
+===== a32_fp16_amx =====
+
+=== nDNN vs oneDNN | t=32 min-iter=20 | OMP_NUM_THREADS=32 DNNL_MAX_CPU_ISA= ===
+  [F] M=   1 N= 4096 K= 4096  AUTO->AVX512   ndnn    93.456us    359.0GF | onednn  2305.455us     14.6GF | od/nd x24.669 | med 92.53/2307.20 us
+  [F] M=   2 N= 4096 K= 4096  AUTO->AVX512   ndnn   147.488us    455.0GF | onednn  2464.382us     27.2GF | od/nd x16.709 | med 131.23/2465.66 us
+  [F] M=   8 N= 4096 K= 4096  AUTO->AVX512   ndnn   504.494us    532.1GF | onednn  3238.022us     82.9GF | od/nd x6.418 | med 459.76/3238.48 us
+  [F] M=  16 N= 4096 K= 4096  AUTO->AVX512   ndnn   993.803us    540.2GF | onednn  4484.045us    119.7GF | od/nd x4.512 | med 905.09/4469.86 us
+  [F] M=  32 N= 4096 K= 4096  AUTO->AVX512   ndnn  1952.688us    549.9GF | onednn  7233.521us    148.4GF | od/nd x3.704 | med 1802.32/7224.75 us
+  [F] M=  64 N= 4096 K= 4096  AUTO->AVX512   ndnn  3815.500us    562.8GF | onednn 13675.275us    157.0GF | od/nd x3.584 | med 3583.37/13571.00 us
+  [F] M= 128 N= 4096 K= 4096  AUTO->AVX512   ndnn  7600.863us    565.1GF | onednn 26188.600us    164.0GF | od/nd x3.445 | med 7149.95/26184.00 us
+  [F] M= 256 N= 4096 K= 4096  AUTO->AVX512   ndnn 14450.263us    594.4GF | onednn 52888.200us    162.4GF | od/nd x3.660 | med 14319.45/52885.70 us
+  [F] M=   1 N= 8192 K= 8192  AUTO->AVX512   ndnn   308.548us    435.0GF | onednn 10323.783us     13.0GF | od/nd x33.459 | med 286.79/10114.91 us
+  [F] M=   8 N= 8192 K= 8192  AUTO->AVX512   ndnn  1960.929us    547.6GF | onednn 14979.587us     71.7GF | od/nd x7.639 | med 1828.29/15008.90 us
+  [F] M=  16 N= 8192 K= 8192  AUTO->AVX512   ndnn  3886.854us    552.5GF | onednn 20525.600us    104.6GF | od/nd x5.281 | med 3655.28/20524.15 us
+  [F] M=  32 N= 8192 K= 8192  AUTO->AVX512   ndnn  7676.163us    559.5GF | onednn 31441.037us    136.6GF | od/nd x4.096 | med 7345.80/31462.20 us
+  [F] M=  64 N= 8192 K= 8192  AUTO->AVX512   ndnn 14687.175us    584.9GF | onednn 60896.000us    141.1GF | od/nd x4.146 | med 14556.25/60887.05 us
+  [F] M= 128 N= 8192 K= 8192  AUTO->AVX512   ndnn 28981.350us    592.8GF | onednn 109483.637us    156.9GF | od/nd x3.778 | med 28998.45/107388.30 us
+  [F] M= 256 N= 8192 K= 8192  AUTO->AVX512   ndnn 56885.787us    604.0GF | onednn 197058.263us    174.4GF | od/nd x3.464 | med 57347.00/197322.55 us
+===== a32_fp16_avx =====
+[oneDNN] max_isa_req=0x1ef effective=0x1ef amx=off bf16_512=on
+
+=== nDNN vs oneDNN | t=32 min-iter=20 | OMP_NUM_THREADS=32 DNNL_MAX_CPU_ISA=0x1ef ===
+  [F] M=   1 N= 4096 K= 4096  AUTO->AVX512   ndnn    91.313us    367.5GF | onednn  2310.927us     14.5GF | od/nd x25.308 | med 88.21/2314.19 us
+  [F] M=   2 N= 4096 K= 4096  AUTO->AVX512   ndnn   150.489us    445.9GF | onednn  2465.859us     27.2GF | od/nd x16.386 | med 134.73/2466.01 us
+  [F] M=   8 N= 4096 K= 4096  AUTO->AVX512   ndnn   503.277us    533.4GF | onednn  3246.613us     82.7GF | od/nd x6.451 | med 462.01/3246.62 us
+  [F] M=  16 N= 4096 K= 4096  AUTO->AVX512   ndnn   989.447us    542.6GF | onednn  4482.464us    119.8GF | od/nd x4.530 | med 906.25/4482.05 us
+  [F] M=  32 N= 4096 K= 4096  AUTO->AVX512   ndnn  1957.225us    548.6GF | onednn  7241.306us    148.3GF | od/nd x3.700 | med 1798.70/7229.50 us
+  [F] M=  64 N= 4096 K= 4096  AUTO->AVX512   ndnn  3832.743us    560.3GF | onednn 13578.023us    158.2GF | od/nd x3.543 | med 3585.29/13573.14 us
+  [F] M= 128 N= 4096 K= 4096  AUTO->AVX512   ndnn  7423.443us    578.6GF | onednn 26201.737us    163.9GF | od/nd x3.530 | med 7160.00/26205.40 us
+  [F] M= 256 N= 4096 K= 4096  AUTO->AVX512   ndnn 14440.987us    594.8GF | onednn 51527.463us    166.7GF | od/nd x3.568 | med 14328.90/51536.90 us
+  [F] M=   1 N= 8192 K= 8192  AUTO->AVX512   ndnn   292.829us    458.3GF | onednn  8766.089us     15.3GF | od/nd x29.936 | med 271.30/8817.43 us
+  [F] M=   8 N= 8192 K= 8192  AUTO->AVX512   ndnn  1960.298us    547.7GF | onednn 12167.286us     88.2GF | od/nd x6.207 | med 1821.49/12186.05 us
+  [F] M=  16 N= 8192 K= 8192  AUTO->AVX512   ndnn  3853.635us    557.3GF | onednn 17011.213us    126.2GF | od/nd x4.414 | med 3612.32/17112.15 us
+  [F] M=  32 N= 8192 K= 8192  AUTO->AVX512   ndnn  7448.568us    576.6GF | onednn 27542.537us    155.9GF | od/nd x3.698 | med 7185.59/27564.95 us
+  [F] M=  64 N= 8192 K= 8192  AUTO->AVX512   ndnn 14475.263us    593.4GF | onednn 53639.400us    160.1GF | od/nd x3.706 | med 14324.40/53654.85 us
+  [F] M= 128 N= 8192 K= 8192  AUTO->AVX512   ndnn 27448.625us    625.9GF | onednn 104701.300us    164.1GF | od/nd x3.814 | med 28619.45/104906.90 us
+  [F] M= 256 N= 8192 K= 8192  AUTO->AVX512   ndnn 56567.613us    607.4GF | onednn 180516.200us    190.3GF | od/nd x3.191 | med 57096.95/180616.70 us
+===== a32_nd_only =====
+
+=== nDNN vs oneDNN | t=32 min-iter=20 | OMP_NUM_THREADS=32 DNNL_MAX_CPU_ISA=(unset-AMX-on) ===
+  [B] M=   1 N=11008 K= 4096  AUTO->AVX512   ndnn   159.109us    566.8GF | onednn    -1.000us      0.0GF | od/nd x-1.000 | med 143.42/-1.00 us
+  [B] M=   8 N=11008 K= 4096  AUTO->AMX(stub!runsAVX) ndnn   705.401us   1022.7GF | onednn    -1.000us      0.0GF | od/nd x-1.000 | med 646.40/-1.00 us
+  [B] M=4096 N=11008 K= 4096  AUTO->AMX(stub!runsAVX) ndnn 248055.062us   1489.1GF | onednn    -1.000us      0.0GF | od/nd x-1.000 | med 280022.40/-1.00 us
+===== a32_nd_only_f =====
+
+=== nDNN vs oneDNN | t=32 min-iter=20 | OMP_NUM_THREADS=32 DNNL_MAX_CPU_ISA=(unset-AMX-on) ===
+  [F] M=   1 N=11008 K= 4096  AUTO->AVX512   ndnn   177.988us    506.6GF | onednn    -1.000us      0.0GF | od/nd x-1.000 | med 162.57/-1.00 us
+  [F] M=   8 N=11008 K= 4096  AUTO->AVX512   ndnn   993.786us    725.9GF | onednn    -1.000us      0.0GF | od/nd x-1.000 | med 909.28/-1.00 us
+  [F] M=4096 N=11008 K= 4096  AUTO->AVX512   ndnn 373884.638us    987.9GF | onednn    -1.000us      0.0GF | od/nd x-1.000 | med 374524.45/-1.00 us
+===== a32_ndonly_32k =====
+
+=== nDNN vs oneDNN | t=32 min-iter=20 | OMP_NUM_THREADS=32 DNNL_MAX_CPU_ISA=(unset-AMX-on) ===
+  [B] M=   1 N=32000 K= 4096  AUTO->AVX512   ndnn   857.801us    305.6GF | onednn    -1.000us      0.0GF | od/nd x-1.000 | med 828.12/-1.00 us
+===== a32_ndonly_32k_f =====
+
+=== nDNN vs oneDNN | t=32 min-iter=20 | OMP_NUM_THREADS=32 DNNL_MAX_CPU_ISA=(unset-AMX-on) ===
+  [F] M=   1 N=32000 K= 4096  AUTO->AVX512   ndnn   947.181us    276.8GF | onednn    -1.000us      0.0GF | od/nd x-1.000 | med 913.04/-1.00 us
+===== c1_bf16_amx =====
+
+=== nDNN vs oneDNN | t=1 min-iter=20 | OMP_NUM_THREADS=1 DNNL_MAX_CPU_ISA=(unset-AMX-on) ===
+  [B] M=   1 N= 4096 K= 4096  AUTO->AVX512   ndnn  1063.370us     31.6GF | onednn   961.013us     34.9GF | od/nd x0.904 | med 1055.81/961.27 us
+  [B] M=   8 N= 4096 K= 4096  AUTO->AMX(stub!runsAVX) ndnn  4015.517us     66.8GF | onednn   971.343us    276.4GF | od/nd x0.242 | med 4017.32/970.56 us
+  [B] M=  32 N= 4096 K= 4096  AUTO->AMX(stub!runsAVX) ndnn 14301.655us     75.1GF | onednn  1255.173us    855.5GF | od/nd x0.088 | med 14325.24/1255.45 us
+  [B] M=8192 N= 4096 K= 4096  AUTO->AMX(stub!runsAVX) ndnn 3531836.862us     77.8GF | onednn 249212.962us   1103.0GF | od/nd x0.071 | med 3531388.05/249583.75 us
+  [B] M=   8 N= 4096 K= 4096  AUTO->AMX(stub!runsAVX) ndnn  4013.537us     66.9GF | onednn   971.859us    276.2GF | od/nd x0.242 | med 4014.09/971.38 us
+===== c1_bf16_s8k =====
+
+=== nDNN vs oneDNN | t=1 min-iter=20 | OMP_NUM_THREADS=1 DNNL_MAX_CPU_ISA=(unset-AMX-on) ===
+  [B] M=   1 N= 8192 K= 8192  AUTO->AVX512   ndnn  5231.728us     25.7GF | onednn  4271.952us     31.4GF | od/nd x0.817 | med 5223.50/4284.17 us
+  [B] M=   8 N= 8192 K= 8192  AUTO->AMX(stub!runsAVX) ndnn 21018.112us     51.1GF | onednn  4637.720us    231.5GF | od/nd x0.221 | med 21184.75/4640.71 us
+===== c1_fp16_s8k =====
+
+=== nDNN vs oneDNN | t=1 min-iter=20 | OMP_NUM_THREADS=1 DNNL_MAX_CPU_ISA=(unset-AMX-on) ===
+  [F] M=   1 N= 8192 K= 8192  AUTO->AVX512   ndnn  7467.885us     18.0GF | onednn  8636.144us     15.5GF | od/nd x1.156 | med 7163.88/8481.62 us
+  [F] M=   8 N= 8192 K= 8192  AUTO->AVX512   ndnn 35586.375us     30.2GF | onednn 11134.413us     96.4GF | od/nd x0.313 | med 36906.65/11129.65 us

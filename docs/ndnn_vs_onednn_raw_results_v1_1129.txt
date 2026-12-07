@@ -1,0 +1,14 @@
+=== nDNN vs oneDNN  (iters=40, N=K=4096, threads=32, OMP_NUM_THREADS=32) ===
+  NOTE: pin with `taskset -c 0-31` and set OMP_NUM_THREADS to the same value.
+--- bf16 ---
+  bf16 M=1   N=4096  K=4096   ndnn 4835.525 us     6.9 GF  onednn  227.225 us   147.7 GF  x0.047
+  bf16 M=2   N=4096  K=4096   ndnn 4887.975 us    13.7 GF  onednn 1147.575 us    58.5 GF  x0.235
+  bf16 M=8   N=4096  K=4096   ndnn  335.275 us   800.6 GF  onednn 1067.050 us   251.6 GF  x3.183
+  bf16 M=32  N=4096  K=4096   ndnn 1416.175 us   758.2 GF  onednn 1154.050 us   930.4 GF  x0.815
+  bf16 M=64  N=4096  K=4096   ndnn 2154.000 us   997.0 GF  onednn 1108.850 us  1936.7 GF  x0.515
+--- fp16 ---
+  fp16 M=1   N=4096  K=4096   ndnn  160.025 us   209.7 GF  onednn 1131.600 us    29.7 GF  x7.071
+  fp16 M=2   N=4096  K=4096   ndnn  293.800 us   228.4 GF  onednn 1279.525 us    52.4 GF  x4.355
+  fp16 M=8   N=4096  K=4096   ndnn  903.950 us   297.0 GF  onednn 1223.900 us   219.3 GF  x1.354
+  fp16 M=32  N=4096  K=4096   ndnn 2140.975 us   501.5 GF  onednn 1932.225 us   555.7 GF  x0.902
+  fp16 M=64  N=4096  K=4096   ndnn 3786.950 us   567.1 GF  onednn 2943.925 us   729.5 GF  x0.777
